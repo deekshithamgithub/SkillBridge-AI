@@ -22,6 +22,7 @@ export default function App() {
 
   const [text, setText] = useState("");
   const [file, setFile] = useState(null);
+  const [fileKey, setFileKey] = useState(0);
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -113,6 +114,10 @@ export default function App() {
     } catch (e) {
       setError("Could not delete the account.");
     }
+  }
+    function clearFile() {
+    setFile(null);
+    setFileKey((k) => k + 1);
   }
 
   async function analyze() {
@@ -268,10 +273,22 @@ export default function App() {
           onChange={(e) => setText(e.target.value)}
         />
         <div className="row">
-          <label className="file">
-            Or upload PDF resume:
-            <input type="file" accept=".pdf" onChange={(e) => setFile(e.target.files[0] || null)} />
-          </label>
+                    <div className="file-group">
+            <label className="file">
+              Or upload PDF resume:
+              <input
+                key={fileKey}
+                type="file"
+                accept=".pdf"
+                onChange={(e) => setFile(e.target.files[0] || null)}
+              />
+            </label>
+            {file && (
+              <button className="secondary small" onClick={clearFile}>
+                ✕ Remove file
+              </button>
+            )}
+          </div>
           <button onClick={analyze} disabled={loading}>
             {loading ? "Analyzing..." : "Analyze"}
           </button>

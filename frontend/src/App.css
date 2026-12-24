@@ -121,3 +121,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .auth-form input { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; }
 .footer-note { text-align: center; margin-top: 24px; }
 .link-btn { background: none; color: #9ca3af; padding: 0; font-size: 13px; text-decoration: underline; }
+
+/* ---- file picker ---- */
+.file-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.small { padding: 5px 12px; font-size: 13px; }
