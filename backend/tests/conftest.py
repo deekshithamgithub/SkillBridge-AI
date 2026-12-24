@@ -10,6 +10,7 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_tmp_dir}/test.db"   # throw-away data
 os.environ["SECRET_KEY"] = "test-secret-key-not-used-anywhere-else"
 os.environ["GEMINI_API_KEY"] = ""                              # force the built-in roadmap
 os.environ["ALLOWED_ORIGINS"] = "https://demo.example.com"
+os.environ["ROLES_PATH"] = f"{_tmp_dir}/roles_not_built.json"   # does not exist unless a test builds one
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

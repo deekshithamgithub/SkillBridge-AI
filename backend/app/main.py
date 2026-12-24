@@ -15,6 +15,7 @@ from app.extractor import SKILLS, extract_skills, read_pdf
 from app.matcher import rank_jobs, skills_to_learn_first
 from app.models import User
 from app.resume import analyze_resume
+from app import roles as role_db
 
 app = FastAPI(title="SkillBridge AI v3")
 Base.metadata.create_all(engine)  # creates the tables on first start
@@ -122,7 +123,33 @@ def me(user: User = Depends(auth.require_user)):
 def delete_me(user: User = Depends(auth.require_user), db: Session = Depends(get_db)):
     store.delete_user(db, user.id)
     return {"deleted": True}
+# ---------- job roles from any field (O*NET) ----------
+def _role_index():
+    try:
+        return role_db.get_index()
+    except role_db.RolesUnavailable as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
+
+@app.get("/roles/search")
+def roles_search(q: str = "", limit: int = 8):
+    return {"results": _role_index().search(q, max(1, min(limit, 20)))}
+
+
+@app.get("/roles/{code}")
+def role_detail(code: str):
+    role = _role_index().get(code)
+    if role is None:
+        raise HTTPException(status_code=404, detail="Role not found")
+    return {**role, "job_titles": role.get("job_titles", [])[:12]}
+
+
+@app.post("/roles/{code}/compare")
+def role_compare(code: str, body: TextInput):
+    role = _role_index().get(code)
+    if role is None:
+        raise HTTPException(status_code=404, detail="Role not found")
+    return role_db.compare_software(role, body.text)
 
 # ---------- analysis (works for guests; logged-in users also get saved progress) ----------
 @app.post("/analyze/text")

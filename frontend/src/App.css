@@ -125,3 +125,22 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 /* ---- file picker ---- */
 .file-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .small { padding: 5px 12px; font-size: 13px; }
+
+/* ---- role explorer ---- */
+.role-search { position: relative; }
+.role-search input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; }
+.searching { position: absolute; right: 12px; top: 12px; font-size: 12px; color: #9ca3af; }
+.suggest { position: absolute; z-index: 5; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+.suggest li { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.suggest li:hover { background: #eef2ff; }
+.also { color: #6b7280; font-size: 13px; }
+.role-profile h3 { margin: 18px 0 6px; }
+.role-profile h4 { margin: 18px 0 6px; }
+.role-desc { color: #4b5563; font-size: 14px; margin: 0 0 6px; }
+.bar-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; cursor: pointer; }
+.bar-name { flex: 0 0 38%; }
+.mini-bar { flex: 1; height: 8px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+.mini-fill { display: block; height: 100%; background: #4f46e5; }
+.bar-pct { width: 28px; text-align: right; color: #6b7280; font-size: 12px; }
+.attribution { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 28px; line-height: 1.5; }
+.attribution a { color: #6b7280; }

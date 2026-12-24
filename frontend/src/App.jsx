@@ -5,6 +5,7 @@ import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid,
 } from "recharts";
 import "./App.css";
+import RoleExplorer from "./RoleExplorer";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const TOKEN_KEY = "sb_token";
@@ -295,7 +296,7 @@ export default function App() {
         </div>
         {error && <p className="error">{error}</p>}
       </div>
-
+            <RoleExplorer api={API} sourceText={result?.source_text || ""} />
       {result && (
         <>
           <div className="card">
@@ -456,6 +457,14 @@ export default function App() {
           <button className="link-btn" onClick={deleteAccount}>Delete my account and data</button>
         </p>
       )}
+            <p className="attribution">
+        Job role data: <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noreferrer">O*NET 31.1 Database</a> by
+        the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> license.
+        O*NET® is a trademark of USDOL/ETA. SkillBridge AI has summarized and filtered this information;
+        USDOL/ETA has not approved, endorsed, or tested these modifications.
+      </p>
     </div>
+    
   );
 }
