@@ -1,9 +1,11 @@
 venv/
-__pycache__/
 node_modules/
 .env
-*.pyc
 dist/
+__pycache__/
+*.pyc
 *.db
 .pytest_cache/
+backend/data_raw/
+data_raw/
 backend/data/jobs.backup.json
