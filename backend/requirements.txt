@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pdfplumber
+python-multipart
+scikit-learn
+python-dotenv
+google-genai
+sqlalchemy
+psycopg[binary]
+pyjwt
+bcrypt

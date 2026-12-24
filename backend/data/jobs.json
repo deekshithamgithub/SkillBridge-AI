@@ -1,0 +1,831 @@
+[
+ {
+  "title": "Software Engineer",
+  "postings": 413,
+  "core": [
+   "sql",
+   "python",
+   "java"
+  ],
+  "nice": [
+   "javascript",
+   "aws",
+   "azure",
+   "docker",
+   "html",
+   "kubernetes",
+   "node.js",
+   "agile"
+  ],
+  "description": "Typical focus: software, capital, software engineer, engineer, capital ll, team, ll, technology, problems fast, love building, ll big, meet real, marrying data, iterative delivery, data emerging, staying tech, major transformation, makers breakers, technology space, collaborative inclusive, big group, problems meet, breakers doers, breakers, forefront driving",
+  "id": 1
+ },
+ {
+  "title": "Data Analyst",
+  "postings": 152,
+  "core": [
+   "sql",
+   "python"
+  ],
+  "nice": [
+   "statistics",
+   "javascript",
+   "c++",
+   "html",
+   "c#",
+   "power bi",
+   "tableau",
+   "communication"
+  ],
+  "description": "Typical focus: data, data analyst, analyst, business, analysis, insights, work, data analysis, excel, skills, team, statistical, experience, analytics, reports, sql, role, reporting, management, support, data analytics, data management, findings, lightcast, trends",
+  "id": 2
+ },
+ {
+  "title": "Data Engineer",
+  "postings": 102,
+  "core": [
+   "python",
+   "etl",
+   "sql",
+   "data warehousing",
+   "aws",
+   "azure"
+  ],
+  "nice": [
+   "java",
+   "gcp",
+   "scala",
+   "machine learning",
+   "hadoop",
+   "spark",
+   "ci/cd",
+   "communication"
+  ],
+  "description": "Typical focus: data, data engineer, engineer, data pipelines, experience, pipelines, team, business, solutions, design, capital, databricks, work, role, years, engineering, data engineering, analytics, technology, data engineers, snowflake, technologies, etl, sql, support",
+  "id": 3
+ },
+ {
+  "title": "Network Engineer",
+  "postings": 87,
+  "core": [
+   "networking"
+  ],
+  "nice": [
+   "python",
+   "azure",
+   "linux",
+   "communication"
+  ],
+  "description": "Typical focus: network, network engineer, cisco, experience, switches, engineer, routing, senior network, routers, support, switching, networking, work, wireless, network infrastructure, security, infrastructure, network performance, routers switches, wan, team, networks, design, engineering, network engineering",
+  "id": 4
+ },
+ {
+  "title": "Data Scientist",
+  "postings": 78,
+  "core": [
+   "python",
+   "machine learning",
+   "statistics",
+   "sql",
+   "data structures"
+  ],
+  "nice": [
+   "nlp",
+   "aws",
+   "deep learning",
+   "scala",
+   "pytorch",
+   "data visualization",
+   "generative ai",
+   "communication"
+  ],
+  "description": "Typical focus: data, scientist, data scientist, data science, machine learning, machine, learning, team, science, ai, models, experience, klaviyo, capital, ml, business, insights, statistical, credit, solutions, work, senior data, algorithms, scientists, learning models",
+  "id": 5
+ },
+ {
+  "title": "Software Developer",
+  "postings": 68,
+  "core": [
+   "javascript",
+   "python",
+   "sql",
+   "c#",
+   "c++",
+   "html"
+  ],
+  "nice": [
+   "java",
+   "linux"
+  ],
+  "description": "Typical focus: software developer, chatbots, software, html sql, ai chatbots, developer, work, ai, train ai, language python, proficient programming, code, python javascript, train, javascript html, quality, proficient, coding, programming language, progress, developer coder, engineer programmer, proficient software, coder software, progress previous",
+  "id": 6
+ },
+ {
+  "title": "Frontend Developer",
+  "postings": 54,
+  "core": [
+   "javascript",
+   "html",
+   "python",
+   "c#",
+   "c++",
+   "sql"
+  ],
+  "nice": [
+   "css",
+   "react",
+   "git",
+   "typescript"
+  ],
+  "description": "Typical focus: chatbots, paypal, ai chatbots, html sql, train ai, ai, work, proficient programming, language python, train, python javascript, proficient, code, javascript html, quality, coding, frontend developer, programming language, html, progress, javascript, proficient frontend, frontend, currency conve, conve",
+  "id": 7
+ },
+ {
+  "title": "DevOps Engineer",
+  "postings": 47,
+  "core": [
+   "ci/cd",
+   "aws",
+   "docker",
+   "kubernetes",
+   "python",
+   "azure",
+   "linux"
+  ],
+  "nice": [
+   "gcp",
+   "terraform",
+   "ansible",
+   "java",
+   "networking",
+   "bash",
+   "software testing",
+   "communication"
+  ],
+  "description": "Typical focus: devops, devops engineer, experience, cloud, infrastructure, senior devops, aws, pipelines, kubernetes, engineer, ci, development, ci cd, cd, infrastructure code, cd pipelines, team, continuous, build, code, deployment, containerized, docker, engineering, tools",
+  "id": 8
+ },
+ {
+  "title": "Stack Engineer",
+  "postings": 44,
+  "core": [
+   "react",
+   "javascript",
+   "java",
+   "aws",
+   "sql",
+   "typescript",
+   "ci/cd"
+  ],
+  "nice": [
+   "python",
+   "ui/ux",
+   "node.js",
+   "css",
+   "angular",
+   "php",
+   "html",
+   "agile"
+  ],
+  "description": "Typical focus: stack, hotel, team, cloudbeds, guest, experience, development, stack engineer, hospitality, end, software, platform, work, design, engineer, working, covered, developer, product, role, applications, platform growing, babylist, stack developer, solutions",
+  "id": 9
+ },
+ {
+  "title": "Back End Developer",
+  "postings": 39,
+  "core": [
+   "python",
+   "javascript",
+   "sql",
+   "c++",
+   "c#",
+   "html"
+  ],
+  "nice": [
+   "java",
+   "aws"
+  ],
+  "description": "Typical focus: chatbots, paypal, html sql, ai chatbots, train ai, ai, language python, proficient programming, work, train, python javascript, javascript html, proficient, code, quality, coding, programming language, progress, html, proficient end, end developer, conve, currency conve, conve dataannotation, chatbotwrite",
+  "id": 10
+ },
+ {
+  "title": "Web Developer",
+  "postings": 38,
+  "core": [
+   "python",
+   "javascript",
+   "html",
+   "sql",
+   "c#",
+   "c++"
+  ],
+  "nice": [],
+  "description": "Typical focus: chatbots, paypal, ai chatbots, html sql, train ai, ai, proficient programming, language python, work, train, python javascript, javascript html, proficient, code, coding, quality, programming language, progress, coding chatbot, proficient web, chatbot write, chatbot, html, currency conversio, conversio",
+  "id": 11
+ },
+ {
+  "title": "Dotnet Developer",
+  "postings": 38,
+  "core": [
+   ".net",
+   "sql",
+   "c#"
+  ],
+  "nice": [
+   "angular",
+   "oop",
+   "javascript",
+   "react",
+   "azure",
+   "css",
+   "git",
+   "communication"
+  ],
+  "description": "Typical focus: net, experience, development, software, years, developer, asp, net core, net developer, design, asp net, mvc, team, experience net, dotnet, work, sql, dotnet developer, years experience, oriented programming, programming, object oriented, net mvc, role, object",
+  "id": 12
+ },
+ {
+  "title": "Technical",
+  "postings": 38,
+  "core": [
+   "sql",
+   "javascript",
+   "git",
+   "python"
+  ],
+  "nice": [
+   "css",
+   "html",
+   "java",
+   "react",
+   "rest api",
+   "node.js",
+   "ci/cd",
+   "agile"
+  ],
+  "description": "Typical focus: talents teams, codemonk, talents, teams, world changing, new territories, world reducing, redefining employer, better pay, challenge today, approach dedicated, match business, right talents, opportunity build, world tech, changing tech, work increasingly, increasingly embraces, increased work, compliantly hire, career path, codemonk ai, platform employers, know finding, companies access",
+  "id": 13
+ },
+ {
+  "title": "Java Developer",
+  "postings": 36,
+  "core": [
+   "java",
+   "spring boot",
+   "ci/cd",
+   "sql",
+   "git"
+  ],
+  "nice": [
+   "microservices",
+   "rest api",
+   "aws",
+   "javascript",
+   "kafka",
+   "angular",
+   "jira",
+   "agile"
+  ],
+  "description": "Typical focus: java, experience, spring, java developer, spring boot, boot, skills, development, developer, design, services, applications, years, data, using, skills java, knowledge, job, application, work, good knowledge, title java, good, api, using java",
+  "id": 14
+ },
+ {
+  "title": "Site Reliability Engineer",
+  "postings": 36,
+  "core": [
+   "python",
+   "kubernetes",
+   "aws",
+   "linux",
+   "monitoring",
+   "ci/cd",
+   "ansible"
+  ],
+  "nice": [
+   "terraform",
+   "sql",
+   "java",
+   "bash",
+   "kafka",
+   "redis",
+   "gcp",
+   "communication"
+  ],
+  "description": "Typical focus: site reliability, reliability engineer, reliability, sre, experience, site, infrastructure, engineer, observability, cloud, work, teams, tools, monitoring, systems, classy, team, toyota, wwt, engineering, platform, security, solutions, splunk, availability",
+  "id": 15
+ },
+ {
+  "title": "Machine Learning Engineer",
+  "postings": 33,
+  "core": [
+   "machine learning",
+   "python",
+   "data structures",
+   "deep learning",
+   "tensorflow",
+   "pytorch"
+  ],
+  "nice": [
+   "generative ai",
+   "nlp",
+   "c++",
+   "computer vision",
+   "aws",
+   "azure",
+   "etl",
+   "communication"
+  ],
+  "description": "Typical focus: machine learning, machine, learning, tiktok, ai, ml, learning engineer, commerce, recommendation, data, experience, role, team, engineer, models, development, engineering, creativity bring, bring joy, blacksky, inspire creativity, joy, science, gen ai, neural",
+  "id": 16
+ },
+ {
+  "title": "Security Engineer",
+  "postings": 30,
+  "core": [
+   "cybersecurity"
+  ],
+  "nice": [
+   "networking",
+   "python",
+   "aws",
+   "azure",
+   "linux",
+   "javascript",
+   "penetration testing",
+   "communication"
+  ],
+  "description": "Typical focus: security, security engineer, engineer, security operations, senior security, security team, incident, team, pagerduty, response, incident response, systems, information security, network, vanta, enterprise security, siriusxm, compliance, soc, amazon, management, technology, security incident, operations, devices",
+  "id": 17
+ },
+ {
+  "title": "User Experience Designer",
+  "postings": 29,
+  "core": [
+   "ui/ux",
+   "figma"
+  ],
+  "nice": [
+   "css",
+   "html",
+   "software testing",
+   "system design",
+   "javascript",
+   "communication"
+  ],
+  "description": "Typical focus: user, ux, design, experience, usability, user experience, designer, experience designer, designs, wireframes, prototypes, usability testing, ux designer, fargo, ui, product, mockups, interaction, nd, fargo nd, research, john deere, deere, intuitive, john",
+  "id": 18
+ },
+ {
+  "title": "Cloud Engineer",
+  "postings": 29,
+  "core": [
+   "aws",
+   "azure",
+   "terraform",
+   "python"
+  ],
+  "nice": [
+   "linux",
+   "networking",
+   "kubernetes",
+   "sql",
+   "ci/cd",
+   "docker",
+   "bash",
+   "communication"
+  ],
+  "description": "Typical focus: cloud, cloud engineer, experience, aws, azure, infrastructure, engineer, data, development, terraform, services, software, solutions, design, work, role, systems, cloud computing, years, skills, security, senior cloud, team, computing, code",
+  "id": 19
+ },
+ {
+  "title": "Database Administrator",
+  "postings": 28,
+  "core": [
+   "sql"
+  ],
+  "nice": [
+   "linux",
+   "azure",
+   "aws",
+   "data warehousing",
+   "communication"
+  ],
+  "description": "Typical focus: database, database administrator, neo4j, administrator, sybase, sybase sql, sql, sql server, experience, dba, data, server, migration sybase, solaris, experience sybase, databases, graph, database administration, experience migration, database performance, availability, migration, server years, experienced troubleshooting, troubleshooting unix",
+  "id": 20
+ },
+ {
+  "title": "Developer",
+  "postings": 27,
+  "core": [
+   "sql",
+   "rest api"
+  ],
+  "nice": [
+   "javascript",
+   "java",
+   "aws",
+   "git",
+   "python",
+   "software testing",
+   "ci/cd",
+   "communication"
+  ],
+  "description": "Typical focus: experience, hands, developer, development, hands experience, aws, data, attunity, itsm, hadoop, vault, applications, using, software, design, years, systems, rest, knowledge, working, cloud, java, team, skills, scripts",
+  "id": 21
+ },
+ {
+  "title": "Data Architect",
+  "postings": 25,
+  "core": [
+   "data warehousing",
+   "sql",
+   "etl",
+   "azure"
+  ],
+  "nice": [
+   "aws",
+   "python",
+   "data structures",
+   "power bi",
+   "data visualization",
+   "spark",
+   "communication"
+  ],
+  "description": "Typical focus: data, data architect, experience, architect, solutions, snowflake, design, development, live nation, etl, technology, data warehouse, business, management, data architecture, enterprise data, modeling, team, warehouse, systems, tools, azure, tools like, data management, requirements",
+  "id": 22
+ },
+ {
+  "title": "Product Designer",
+  "postings": 24,
+  "core": [
+   "figma",
+   "ui/ux"
+  ],
+  "nice": [
+   "android",
+   "ios",
+   "communication"
+  ],
+  "description": "Typical focus: product, product designer, design, designer, product design, experience, user, team, beauty, work, senior product, brand, role, ux, consumer, designers, research, skills, products, figma, end, experiences, canvas, simple, ai",
+  "id": 23
+ },
+ {
+  "title": "Solutions Architect",
+  "postings": 24,
+  "core": [
+   "azure",
+   "aws"
+  ],
+  "nice": [
+   "java",
+   "cybersecurity",
+   "networking",
+   "machine learning",
+   "linux",
+   "kafka",
+   "python",
+   "communication"
+  ],
+  "description": "Typical focus: architect, solutions architect, solutions, solution architect, solution, business, experience, technical, architecture, oracle financial, design, cloud, senior solutions, technology, print, best, role, zones, development, team, streaming, work, solution architecture, teams, end",
+  "id": 24
+ },
+ {
+  "title": "Python Developer",
+  "postings": 23,
+  "core": [
+   "python",
+   "aws",
+   "sql",
+   "flask",
+   "django"
+  ],
+  "nice": [
+   "ci/cd",
+   "git",
+   "azure",
+   "javascript",
+   "docker",
+   "html",
+   "rest api",
+   "communication"
+  ],
+  "description": "Typical focus: python, python developer, experience, developer, development, software, skills, data, design, team, using python, flask, django, using, backend, django flask, solutions, programming, applications, work, cd, requirements, experience python, years, code",
+  "id": 25
+ },
+ {
+  "title": "Software Development Engineer",
+  "postings": 21,
+  "core": [
+   "aws"
+  ],
+  "nice": [
+   "system design",
+   "machine learning",
+   "java",
+   "react",
+   "c#",
+   "git",
+   "c++",
+   "communication"
+  ],
+  "description": "Typical focus: software, aws, aws marketplace, development engineer, development, marketplace, team, engineer, software development, experience, level software, amazon, buyers, customers, support, services, sellers, fastest growing, fastest, success aws, development engineers, software services, description aws, interacts, data",
+  "id": 26
+ },
+ {
+  "title": "Java Software Engineer",
+  "postings": 20,
+  "core": [
+   "java",
+   "spring boot",
+   "microservices",
+   "sql"
+  ],
+  "nice": [
+   "ci/cd",
+   "git",
+   "aws",
+   "rest api",
+   "angular",
+   "oop",
+   "kafka",
+   "agile"
+  ],
+  "description": "Typical focus: experience, java, years, spring, software, development, claims, developer, skills, working, team, spring framework, design, knowledge, work, sql, software engineer, job, technology, java developer, experience java, years experience, cloud, agile, engineer",
+  "id": 27
+ },
+ {
+  "title": "Embedded Software Engineer",
+  "postings": 19,
+  "core": [
+   "c++",
+   "linux",
+   "git"
+  ],
+  "nice": [
+   "python",
+   "networking",
+   "data structures",
+   "communication"
+  ],
+  "description": "Typical focus: embedded, embedded software, software, development, software engineer, actalent, linux, aircraft, aerospace, flight, experience, systems, team, design, engineer, wifi, engineering, electric, firmware, device drivers, software requirements, device, work, drivers, job",
+  "id": 28
+ },
+ {
+  "title": "Stack Developer",
+  "postings": 19,
+  "core": [
+   "javascript",
+   "aws",
+   "sql",
+   "node.js",
+   "react",
+   "angular",
+   "html"
+  ],
+  "nice": [
+   "python",
+   "ci/cd",
+   "java",
+   "css",
+   "docker",
+   "git",
+   "typescript",
+   "agile"
+  ],
+  "description": "Typical focus: stack, development, experience, stack developer, developer, work, team, blockchain, cyber, stack engineer, node, technology, js, solutions, senior stack, node js, working, backend, ascendion, javascript, web, engineer, end, technical, new",
+  "id": 29
+ },
+ {
+  "title": "Infrastructure Engineer",
+  "postings": 19,
+  "core": [
+   "aws"
+  ],
+  "nice": [
+   "networking",
+   "python",
+   "ci/cd",
+   "linux",
+   "kubernetes",
+   "azure",
+   "terraform",
+   "communication"
+  ],
+  "description": "Typical focus: infrastructure, infrastructure engineer, home, cics, experience, engineer, vmware, microsoft, work, cloud, brighter, homeowners, technologies, team, solutions, discover, services, active directory, windows server, workloads, technology, directory, systems, place, jobs",
+  "id": 30
+ },
+ {
+  "title": "Application Developer",
+  "postings": 19,
+  "core": [
+   "sql",
+   "java",
+   "javascript"
+  ],
+  "nice": [
+   "c#",
+   "html",
+   "software testing",
+   "css",
+   "git",
+   ".net",
+   "python",
+   "communication"
+  ],
+  "description": "Typical focus: application developer, application, developer, experience, decisioning, development, minnesota, business, team, work, applications, palantir foundry, technical, foundry, design, skills, new, sharepoint, palantir, requirements, systems, position, sql, trading, management",
+  "id": 31
+ },
+ {
+  "title": "Quality Assurance Engineer",
+  "postings": 18,
+  "core": [
+   "software testing",
+   "selenium"
+  ],
+  "nice": [
+   "sql",
+   "ci/cd",
+   "python",
+   "aws",
+   "java",
+   "communication"
+  ],
+  "description": "Typical focus: test, testing, quality, quality assurance, skf, assurance, experience, test cases, assurance engineer, manual, cases, qa, product, team, automation, years, selenium, requirements, software, engineer, development, actalent, work, processes, plans",
+  "id": 32
+ },
+ {
+  "title": "Android Developer",
+  "postings": 17,
+  "core": [
+   "android",
+   "kotlin",
+   "java"
+  ],
+  "nice": [
+   "git",
+   "ui/ux",
+   "oop",
+   "rest api",
+   "ci/cd",
+   "react native",
+   "communication"
+  ],
+  "description": "Typical focus: android, kotlin, android developer, development, experience, mobile, oem, sdk, oem sdk, knowledge android, android development, software, design, jetpack, developer, mobile applications, android applications, applications, maps, mobile application, app, react native, software development, mvvm, knowledge",
+  "id": 33
+ },
+ {
+  "title": "UX Designer",
+  "postings": 17,
+  "core": [
+   "ui/ux",
+   "figma"
+  ],
+  "nice": [
+   "software testing",
+   "communication"
+  ],
+  "description": "Typical focus: design, ux, johnson, experience, designer, ux designer, user, surgical, robotics, user experience, team, experiences, human factors, digital, prototyping, designers, figma, interaction, adobe, invision, ui, usability, prototypes, interface design, designs",
+  "id": 34
+ },
+ {
+  "title": "IT Support Specialist",
+  "postings": 16,
+  "core": [
+   "networking"
+  ],
+  "nice": [
+   "linux",
+   "cybersecurity",
+   "azure",
+   "communication"
+  ],
+  "description": "Typical focus: support specialist, support, specialist, hardware, hardware software, systems, technical, software, chefs, technical support, network, service, users, basic, installation, assistance, equipment, performs, user, issues, routine, team, desk, technology, troubleshooting",
+  "id": 35
+ },
+ {
+  "title": "Servicenow Developer",
+  "postings": 16,
+  "core": [
+   "javascript"
+  ],
+  "nice": [
+   "angular",
+   "html",
+   "java",
+   "rest api",
+   "linux",
+   "python",
+   "git",
+   "communication"
+  ],
+  "description": "Typical focus: servicenow, experience, itsm, client scripts, servicenow platform, servicenow developer, experience servicenow, scripts ui, scripts, cmdb, management, years, development, catalog, business rules, developer, configure, ui, itil, rules, forms, scripting, configuration, platform, incident",
+  "id": 36
+ },
+ {
+  "title": "Front End Engineer",
+  "postings": 16,
+  "core": [
+   "react",
+   "html",
+   "aws",
+   "git",
+   "docker",
+   "ci/cd",
+   "linux"
+  ],
+  "nice": [
+   "javascript",
+   "css",
+   "oop",
+   "typescript",
+   "ui/ux",
+   "rest api",
+   "data structures",
+   "communication"
+  ],
+  "description": "Typical focus: opportunities duties, individual required, team, case, duties responsibilities, duties, responsible core, expectations job, largest global, summary responsible, determine advancement, performance work, utilization engineering, lgbtq business, member mygwork, document items, issues risks, mygwork, realistic accurate, team ac, leads managers, goals possess, managers provides, drive learn, standards advocate",
+  "id": 37
+ },
+ {
+  "title": "Business Intelligence Developer",
+  "postings": 16,
+  "core": [
+   "sql",
+   "power bi",
+   "tableau",
+   "etl",
+   "data warehousing",
+   "data visualization"
+  ],
+  "nice": [
+   "azure",
+   "python",
+   "excel",
+   "communication"
+  ],
+  "description": "Typical focus: bi, data, bi developer, power bi, business, tableau, experience, developer, power, reporting, dashboards, business intelligence, reports, engine, solutions, visualizations, dashboard, sql, intelligence, analytics, solutions data, technical, years, visualization, working",
+  "id": 38
+ },
+ {
+  "title": "Sr. Software Engineer",
+  "postings": 15,
+  "core": [
+   "java",
+   "azure",
+   "software testing"
+  ],
+  "nice": [
+   "aws",
+   "git",
+   "sql",
+   "ci/cd",
+   "rest api",
+   "selenium",
+   ".net",
+   "communication"
+  ],
+  "description": "Typical focus: software, senior software, application support, development, software engineer, engineer application, application, engineer, team, business, support, data, sr software, work, senior, design, experience, applications, software developer, application issues, salesforce, sr, developer, products, healthcare",
+  "id": 39
+ },
+ {
+  "title": ".NET Developer",
+  "postings": 15,
+  "core": [
+   ".net",
+   "sql",
+   "c#",
+   "javascript",
+   "git"
+  ],
+  "nice": [
+   "oop",
+   "angular",
+   "rest api",
+   "azure",
+   "aws",
+   "typescript",
+   "css",
+   "communication"
+  ],
+  "description": "Typical focus: net, net developer, developer, experience, development, sql, team, develop, applications, net core, senior net, experis, design, skills, escalated, software, json, asp, javascript, work, sql server, mvc, visual studio, solutions, server",
+  "id": 40
+ },
+ {
+  "title": "Data Modeler",
+  "postings": 15,
+  "core": [
+   "data warehousing",
+   "etl",
+   "azure"
+  ],
+  "nice": [
+   "tableau",
+   "sql",
+   "power bi",
+   "ci/cd",
+   "business analysis"
+  ],
+  "description": "Typical focus: data, data modeler, modeler, experience, data modeling, modeling, dimensional, erwin, logical physical, er studio, physical, er, logical, conceptual logical, knowledge, etl, data models, data warehouse, role data, models, protocols experience, related tools, metadata management, warehouse, metadata",
+  "id": 41
+ }
+]
