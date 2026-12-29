@@ -144,3 +144,11 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .bar-pct { width: 28px; text-align: right; color: #6b7280; font-size: 12px; }
 .attribution { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 28px; line-height: 1.5; }
 .attribution a { color: #6b7280; }
+
+/* ---- role recommendations ---- */
+.recs { margin-top: 18px; }
+.recs h4 { margin: 0 0 8px; }
+.rec { padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+.rec:hover { background: #f5f3ff; border-color: #c4b5fd; }
+.rec .bar { margin: 6px 0; }
+.rec .legend { margin: 0; }

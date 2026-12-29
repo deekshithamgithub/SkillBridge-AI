@@ -135,6 +135,9 @@ def _role_index():
 def roles_search(q: str = "", limit: int = 8):
     return {"results": _role_index().search(q, max(1, min(limit, 20)))}
 
+@app.post("/roles/recommend")
+def roles_recommend(body: TextInput, limit: int = 6):
+    return {"results": _role_index().recommend(body.text, max(1, min(limit, 12)))}
 
 @app.get("/roles/{code}")
 def role_detail(code: str):

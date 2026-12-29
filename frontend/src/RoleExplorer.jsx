@@ -6,6 +6,7 @@ export default function RoleExplorer({ api, sourceText }) {
   const [searching, setSearching] = useState(false);
   const [role, setRole] = useState(null);
   const [compare, setCompare] = useState(null);
+  const [recs, setRecs] = useState(null); 
   const [ticked, setTicked] = useState({});
   const [error, setError] = useState("");
 
@@ -82,6 +83,31 @@ export default function RoleExplorer({ api, sourceText }) {
     };
   }, [role, sourceText, api]);
 
+    // suggest roles from every field that fit the analyzed resume
+  useEffect(() => {
+    if (!sourceText) {
+      setRecs(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`${api}/roles/recommend?limit=6`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: sourceText }),
+        });
+        const data = await res.json();
+        if (!cancelled) setRecs(res.ok ? data.results : null);
+      } catch (e) {
+        if (!cancelled) setRecs(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sourceText, api]);
+
   const toggleTick = (id) => setTicked((t) => ({ ...t, [id]: !t[id] }));
 
   // a plain function (not a component), so the checkboxes keep their state between renders
@@ -138,7 +164,42 @@ export default function RoleExplorer({ api, sourceText }) {
       {!error && query.trim().length >= 2 && !searching && suggestions.length === 0 && !role && (
         <p className="label">No matching role yet. Try a simpler or more common title.</p>
       )}
-
+            {recs && (
+        <div className="recs">
+          <h4>Roles that fit your resume (all fields)</h4>
+          {recs.length === 0 ? (
+            <p className="label">
+              Your resume does not say enough to suggest roles. Add your job titles, tools and responsibilities.
+            </p>
+          ) : (
+            <>
+              {recs.map((r) => (
+                <div className="rec" key={r.code} onClick={() => selectRole(r.code)}>
+                  <div className="job-header">
+                    <strong>{r.title}</strong>
+                    <span>{r.fit_percent}%</span>
+                  </div>
+                  <div className="bar">
+                    <div className="fill" style={{ width: `${r.fit_percent}%` }} />
+                  </div>
+                  <p className="legend">
+                    {r.titles_matched.length > 0 && <>Titles in your resume: {r.titles_matched.join(", ")}. </>}
+                    {r.tools_matched.length > 0 && (
+                      <>Tools: {r.tools_matched.join(", ")} ({r.tools_matched.length} of {r.tools_total}).</>
+                    )}
+                    {r.titles_matched.length === 0 && r.tools_matched.length === 0 && <>Matched on the wording of your resume.</>}
+                  </p>
+                </div>
+              ))}
+              <p className="legend">
+                Fit blends how similar your resume is to each role, the tools you mention and job titles found in it.
+                Click a role to see what it needs.
+                {recs[0].fit_percent < 45 && " The evidence is thin, so adding titles and tools will sharpen this."}
+              </p>
+            </>
+          )}
+        </div>
+      )}
       {role && (
         <div className="role-profile">
           <h3>{role.title}</h3>

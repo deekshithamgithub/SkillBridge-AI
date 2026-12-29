@@ -224,3 +224,62 @@ def test_exact_title_beats_roles_that_merely_mention_the_word():
                             "teach families, monitor equipment, follow safety rules and report changes quickly.",
              "job_titles": ["Nurse", "RN", "Staff Nurse"], "skills": [], "knowledge": [], "software": []}
     assert RoleIndex([crowded, plain]).search("nurse")[0]["title"] == "Registered Nurses"
+
+    
+
+# ---------- recommending roles for a resume ----------
+NURSE_RESUME = ("Staff Nurse at City Hospital for four years. Patient care, medication, charting in Epic Systems "
+                "and coordinating with doctors.")
+ACCOUNTANT_RESUME = "Chartered Accountant. Prepared financial statements and reconciliations in Excel and QuickBooks."
+DEVELOPER_RESUME = "Software engineer intern. Built REST APIs in Python, used Git and Docker, deployed on AWS."
+
+
+@pytest.mark.parametrize("text, expected", [
+    (NURSE_RESUME, "Registered Nurses"),
+    (ACCOUNTANT_RESUME, "Accountants and Auditors"),
+    (DEVELOPER_RESUME, "Software Developers"),
+    ("Assess patient health needs, develop nursing care plans, give medication and monitor patients.",
+     "Registered Nurses"),   # no title, no tools
+])
+def test_recommend_ranks_the_right_field_first(index, text, expected):
+    assert index.recommend(text)[0]["title"] == expected
+
+
+def test_recommend_explains_why(index):
+    top = index.recommend(NURSE_RESUME)[0]
+    assert top["tools_matched"] == ["Epic Systems"]
+    assert "Staff Nurse" in top["titles_matched"]
+    assert top["tools_total"] == 3 and top["tools_percent"] > 0
+
+
+def test_recommend_tool_mentions_follow_the_same_rules_as_compare(index):
+    plain = index.recommend("You will excel in accounting and financial statements.")[0]
+    assert "Microsoft Excel" not in plain["tools_matched"]
+    assert "Microsoft Excel" in index.recommend("Advanced Excel for financial statements.")[0]["tools_matched"]
+
+
+@pytest.mark.parametrize("text", [
+    "", "   ", "hello world this is a test", "I like to play cricket on weekends",
+    "I have good health",            # one known word must not be enough to pick a role
+])
+def test_recommend_says_nothing_when_the_text_points_nowhere(index, text):
+    assert index.recommend(text) == []
+
+
+def test_recommend_results_are_sorted_limited_and_in_range(index):
+    results = index.recommend(DEVELOPER_RESUME + " " + ACCOUNTANT_RESUME, limit=2)
+    fits = [r["fit_percent"] for r in results]
+    assert len(results) <= 2 and fits == sorted(fits, reverse=True)
+    assert all(0 <= f <= 100 for f in fits)
+
+
+def test_api_recommend(client, index):
+    r = client.post("/roles/recommend", json={"text": NURSE_RESUME}).json()["results"]
+    assert r[0]["title"] == "Registered Nurses"
+    assert client.post("/roles/recommend", json={"text": ""}).json() == {"results": []}
+    assert len(client.post("/roles/recommend?limit=500", json={"text": DEVELOPER_RESUME}).json()["results"]) <= 12
+
+
+def test_api_recommend_explains_when_the_role_database_is_missing(client):
+    roles.set_index(None)
+    assert client.post("/roles/recommend", json={"text": "nurse"}).status_code == 503
