@@ -1,5 +1,6 @@
 """AI fallback: build a skills profile for a job role that is not in the O*NET database."""
 import json
+import logging
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -13,6 +14,8 @@ from sqlalchemy.orm import Session
 from app.models import AiRoleProfile
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
+log = logging.getLogger("uvicorn.error")   # shows up in the terminal where uvicorn runs
 
 # Check https://ai.google.dev/gemini-api/docs/models for current names and set GEMINI_MODEL if this one is retired.
 DEFAULT_MODEL = "gemini-3.5-flash"
@@ -80,12 +83,46 @@ def call_gemini(prompt: str) -> str:
     response = client.models.generate_content(
         model=os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
         contents=prompt,
+        # newer models spend part of this budget on internal "thinking", so keep it generous
         config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2,
-                                           max_output_tokens=2000),
+                                           max_output_tokens=8192),
     )
-    if not response.text:
-        raise AIError("The AI returned an empty answer. Try again or rephrase the role.")
-    return response.text
+    return _text_from_response(response)
+
+
+def _text_from_response(response) -> str:
+    text = getattr(response, "text", None)
+    try:
+        reason = str(response.candidates[0].finish_reason).split(".")[-1]
+    except Exception:
+        reason = "unknown"
+    if reason not in ("STOP", "FinishReason.STOP", "unknown", "None"):
+        log.warning("Gemini finished with reason %s", reason)
+    if not text:
+        raise AIError(f"The AI returned an empty answer (finish reason: {reason}). Try again, or set GEMINI_MODEL to another model.")
+    return text
+
+
+# ---------- explaining model failures (safe to show to visitors, no raw details) ----------
+def _explain(e: Exception) -> str:
+    code = getattr(e, "code", None)
+    status = str(getattr(e, "status", "") or "")
+    text = str(e).lower()
+    if code == 404 or status == "NOT_FOUND":
+        return "the AI model name was not found for this key. Run check_gemini.py to see the models you can use, then set GEMINI_MODEL."
+    if code == 400 and ("api key" in text or "api_key" in text):
+        return "the Gemini API key is not valid. Create a new key in Google AI Studio and update GEMINI_API_KEY."
+    if code in (401, 403) or status in ("PERMISSION_DENIED", "UNAUTHENTICATED"):
+        return "the Gemini API key was rejected or has no permission for this model. Check the key, or try another model."
+    if code == 429 or status == "RESOURCE_EXHAUSTED":
+        return "the AI quota or rate limit was reached. Wait a minute and retry, or check your quota in Google AI Studio (some models are not on the free tier)."
+    if isinstance(code, int) and 500 <= code < 600:
+        return "Google's AI service had a temporary problem. Please try again."
+    if isinstance(e, ImportError):
+        return "the Google AI library is not installed on the server. Run: pip install google-genai (or pip install -r requirements.txt), then restart."
+    if isinstance(e, (OSError, TimeoutError)) or "connect" in type(e).__name__.lower():
+        return "the server could not reach Google. Check the internet connection."
+    return "an unexpected error occurred. The details are in the server log."
 
 
 # ---------- output checking ----------
@@ -97,7 +134,9 @@ def _clean(name, limit=60) -> str:
 
 def _rated(items, cap):
     out, seen = [], set()
-    for it in items if isinstance(items, list) else []:
+    for rank, it in enumerate(items if isinstance(items, list) else []):
+        if isinstance(it, str):      # a plain name: rank it by its position in the list
+            it = {"name": it, "importance": max(40, 90 - 5 * rank)}
         if not isinstance(it, dict):
             continue
         name = _clean(it.get("name", ""))
@@ -112,13 +151,23 @@ def _rated(items, cap):
     return out[:cap]
 
 
-def parse_profile(raw: str, role: str) -> dict:
+def _load_json(raw: str):
     text = (raw or "").strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     try:
-        data = json.loads(text)
+        return json.loads(text)
     except ValueError:
-        raise AIError("The AI answer could not be read. Please try again.")
+        start, end = text.find("{"), text.rfind("}")   # the model added words around the JSON
+        if start != -1 and end > start:
+            try:
+                return json.loads(text[start:end + 1])
+            except ValueError:
+                pass
+    return None
+
+
+def parse_profile(raw: str, role: str) -> dict:
+    data = _load_json(raw)
     if not isinstance(data, dict):
         raise AIError("The AI answer could not be read. Please try again.")
     if data.get("valid") is False:
@@ -173,8 +222,13 @@ def generate_profile(db: Session, role_text: str, call=None):
     except AIError:
         raise
     except Exception as e:  # network error, wrong model name, quota, bad key...
-        raise AIError(f"The AI service failed ({type(e).__name__}). Check GEMINI_API_KEY and GEMINI_MODEL on the server.")
-    profile = parse_profile(raw, role)
+        log.warning("Gemini call failed for %r: %s: %s", role, type(e).__name__, e)
+        raise AIError(f"The AI service failed: {_explain(e)}")
+    try:
+        profile = parse_profile(raw, role)
+    except AIError as e:
+        log.warning("Could not use the AI answer for %r (%s). Start of the answer: %.600s", role, e, raw)
+        raise
 
     db.add(AiRoleProfile(role_key=code, role_name=role, profile_json=json.dumps(profile)))
     try:

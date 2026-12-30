@@ -88,14 +88,92 @@ def test_unreadable_or_incomplete_answers_are_reported(db, monkeypatch, answer):
         ai_roles.generate_profile(db, "Prompt Engineer")
 
 
-def test_service_failures_are_explained_without_leaking_details(db, monkeypatch):
+# def _api_error(cls, code, status, message):
+#     from google.genai import errors
+#     return getattr(errors, cls)(code, {"error": {"code": code, "message": message, "status": status}})
+
+
+# @pytest.mark.parametrize("error, hint", [
+#     (_api_error("ClientError", 404, "NOT_FOUND", "models/gemini-x is not found, key=SECRET123"), "GEMINI_MODEL"),
+#     (_api_error("ClientError", 400, "INVALID_ARGUMENT", "API key not valid. key=SECRET123"), "key is not valid"),
+#     (_api_error("ClientError", 403, "PERMISSION_DENIED", "denied, key=SECRET123"), "rejected"),
+#     (_api_error("ClientError", 429, "RESOURCE_EXHAUSTED", "quota, key=SECRET123"), "quota"),
+#     (_api_error("ServerError", 503, "UNAVAILABLE", "overloaded, key=SECRET123"), "temporary"),
+#     (ConnectionError("cannot connect, key=SECRET123"), "could not reach Google"),
+#     (RuntimeError("something odd, key=SECRET123"), "server log"),
+# ])
+# def test_service_failures_give_a_specific_hint_without_leaking_details(db, monkeypatch, error, hint):
+#     def boom(prompt):
+#         raise error
+#     monkeypatch.setattr(ai_roles, "call_gemini", boom)
+#     with pytest.raises(ai_roles.AIError) as e:
+#         ai_roles.generate_profile(db, "Prompt Engineer")
+#     assert hint in str(e.value) and "SECRET123" not in str(e.value)
+
+
+# def test_failures_are_written_to_the_server_log(db, monkeypatch, caplog):
+#     import logging
+#     def boom(prompt):
+#         raise _api_error("ClientError", 404, "NOT_FOUND", "models/gemini-x is not found")
+#     monkeypatch.setattr(ai_roles, "call_gemini", boom)
+#     with caplog.at_level(logging.WARNING, logger="uvicorn.error"):
+#         with pytest.raises(ai_roles.AIError):
+#             ai_roles.generate_profile(db, "Prompt Engineer")
+#     assert "gemini-x is not found" in caplog.text
+
+class FakeAPIError(Exception):
+    """Mimics the attributes Google's SDK errors expose (code and status), so no SDK is needed to run the tests."""
+    def __init__(self, code, status, message):
+        super().__init__(f"{code} {status}. {message}")
+        self.code, self.status = code, status
+
+
+@pytest.mark.parametrize("code, status, message, hint", [
+    (404, "NOT_FOUND", "models/gemini-x is not found, key=SECRET123", "GEMINI_MODEL"),
+    (400, "INVALID_ARGUMENT", "API key not valid. key=SECRET123", "key is not valid"),
+    (403, "PERMISSION_DENIED", "denied, key=SECRET123", "rejected"),
+    (429, "RESOURCE_EXHAUSTED", "quota, key=SECRET123", "quota"),
+    (503, "UNAVAILABLE", "overloaded, key=SECRET123", "temporary"),
+])
+def test_service_failures_give_a_specific_hint_without_leaking_details(db, monkeypatch, code, status, message, hint):
     def boom(prompt):
-        raise RuntimeError("404 model gemini-x not found, key=SECRET123")
+        raise FakeAPIError(code, status, message)
     monkeypatch.setattr(ai_roles, "call_gemini", boom)
     with pytest.raises(ai_roles.AIError) as e:
         ai_roles.generate_profile(db, "Prompt Engineer")
-    assert "GEMINI_MODEL" in str(e.value) and "SECRET123" not in str(e.value)
+    assert hint in str(e.value) and "SECRET123" not in str(e.value)
 
+
+@pytest.mark.parametrize("error, hint", [
+    (ConnectionError("cannot connect, key=SECRET123"), "could not reach Google"),
+    (ModuleNotFoundError("No module named 'google'"), "pip install google-genai"),
+    (RuntimeError("something odd, key=SECRET123"), "server log"),
+])
+def test_other_failures_are_explained_too(db, monkeypatch, error, hint):
+    def boom(prompt):
+        raise error
+    monkeypatch.setattr(ai_roles, "call_gemini", boom)
+    with pytest.raises(ai_roles.AIError) as e:
+        ai_roles.generate_profile(db, "Prompt Engineer")
+    assert hint in str(e.value) and "SECRET123" not in str(e.value)
+
+
+def test_real_sdk_errors_are_understood():
+    """Only runs when google-genai is installed: checks our assumptions about the SDK's error objects."""
+    errors = pytest.importorskip("google.genai.errors")
+    e = errors.ClientError(404, {"error": {"code": 404, "message": "not found", "status": "NOT_FOUND"}})
+    assert "GEMINI_MODEL" in ai_roles._explain(e)
+
+
+def test_failures_are_written_to_the_server_log(db, monkeypatch, caplog):
+    import logging
+    def boom(prompt):
+        raise FakeAPIError(404, "NOT_FOUND", "models/gemini-x is not found")
+    monkeypatch.setattr(ai_roles, "call_gemini", boom)
+    with caplog.at_level(logging.WARNING, logger="uvicorn.error"):
+        with pytest.raises(ai_roles.AIError):
+            ai_roles.generate_profile(db, "Prompt Engineer")
+    assert "gemini-x is not found" in caplog.text
 
 # ---------- cache and daily limit ----------
 def test_second_request_comes_from_the_cache(db, fake):
@@ -148,3 +226,38 @@ def test_ai_profiles_work_even_without_the_onet_database(client, fake):
     roles.set_index(None)                       # no roles.json available in the test setup
     code = client.post("/roles/ai-profile", json={"role": "Prompt Engineer"}).json()["code"]
     assert client.get(f"/roles/{code}").status_code == 200
+
+
+
+# ---------- tolerant reading of real-world model answers ----------
+def test_answer_with_words_around_the_json_is_still_read(db, monkeypatch):
+    chatty = "Sure! Here is the profile:\n" + json.dumps(GOOD) + "\nHope this helps."
+    monkeypatch.setattr(ai_roles, "call_gemini", FakeModel(chatty))
+    assert ai_roles.generate_profile(db, "Prompt Engineer")[0]["title"] == "Prompt Engineer"
+
+
+def test_skills_given_as_plain_names_are_ranked_by_position(db, monkeypatch):
+    plain = dict(GOOD, skills=["Prompt design", "Writing", "Testing"], knowledge=["Linguistics"])
+    monkeypatch.setattr(ai_roles, "call_gemini", FakeModel(plain))
+    profile = ai_roles.generate_profile(db, "Prompt Engineer")[0]
+    assert [s["name"] for s in profile["skills"]] == ["Prompt design", "Writing", "Testing"]
+    assert profile["skills"][0]["importance"] > profile["skills"][2]["importance"]
+
+
+def test_unusable_answers_are_logged_with_their_start(db, monkeypatch, caplog):
+    import logging
+    monkeypatch.setattr(ai_roles, "call_gemini", FakeModel('{"valid": true, "skills": ['))   # cut off mid-answer
+    with caplog.at_level(logging.WARNING, logger="uvicorn.error"):
+        with pytest.raises(ai_roles.AIError):
+            ai_roles.generate_profile(db, "Prompt Engineer")
+    assert 'Start of the answer: {"valid": true, "skills": [' in caplog.text
+
+
+def test_empty_answers_report_the_finish_reason():
+    from types import SimpleNamespace
+    cut = SimpleNamespace(text=None, candidates=[SimpleNamespace(finish_reason="FinishReason.MAX_TOKENS")])
+    with pytest.raises(ai_roles.AIError) as e:
+        ai_roles._text_from_response(cut)
+    assert "MAX_TOKENS" in str(e.value)
+    ok = SimpleNamespace(text="{}", candidates=[SimpleNamespace(finish_reason="FinishReason.STOP")])
+    assert ai_roles._text_from_response(ok) == "{}"
