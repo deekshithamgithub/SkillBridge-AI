@@ -7,6 +7,7 @@ export default function RoleExplorer({ api, sourceText }) {
   const [role, setRole] = useState(null);
   const [compare, setCompare] = useState(null);
   const [recs, setRecs] = useState(null); 
+  const [aiBusy, setAiBusy] = useState(false);
   const [ticked, setTicked] = useState({});
   const [error, setError] = useState("");
 
@@ -56,6 +57,29 @@ export default function RoleExplorer({ api, sourceText }) {
       setError("");
     } catch (e) {
       setError(e.message);
+    }
+  }  // build a profile with AI for a role that is not in the O*NET database
+  async function generateWithAi() {
+    const name = query.trim();
+    setAiBusy(true);
+    setError("");
+    setSuggestions([]);
+    setCompare(null);
+    setTicked({});
+    try {
+      const res = await fetch(`${api}/roles/ai-profile`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: name }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Could not generate a profile.");
+      setRole(data);
+      setQuery(data.title);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setAiBusy(false);
     }
   }
 
@@ -157,12 +181,22 @@ export default function RoleExplorer({ api, sourceText }) {
                 )}
               </li>
             ))}
+            <li className="ai-item" onClick={generateWithAi}>
+              ✨ Not listed? Generate a profile with AI for “{query.trim()}”
+            </li>
           </ul>
         )}
       </div>
-      {error && <p className="error">{error}</p>}
+      {/* {error && <p className="error">{error}</p>}
       {!error && query.trim().length >= 2 && !searching && suggestions.length === 0 && !role && (
         <p className="label">No matching role yet. Try a simpler or more common title.</p>
+      )} */}
+            {aiBusy && <p className="label">✨ Generating a profile with AI… this can take a few seconds.</p>}
+      {!aiBusy && query.trim().length >= 2 && !searching && suggestions.length === 0 && !role && (
+        <p className="label">
+          No matching role in the database.{" "}
+          <button className="secondary small" onClick={generateWithAi}>✨ Generate a profile with AI</button>
+        </p>
       )}
             {recs && (
         <div className="recs">
@@ -203,6 +237,11 @@ export default function RoleExplorer({ api, sourceText }) {
       {role && (
         <div className="role-profile">
           <h3>{role.title}</h3>
+                    {role.ai_generated && (
+            <p className="ai-note">
+              ✨ AI-generated profile, not from O*NET. It can contain mistakes, so check it against real job postings.
+            </p>
+          )}
           <p className="role-desc">{role.description}</p>
           {role.job_titles.length > 0 && (
             <p className="label">Also called: {role.job_titles.slice(0, 8).join(" · ")}</p>
@@ -240,7 +279,9 @@ export default function RoleExplorer({ api, sourceText }) {
                   );
                 })}
               </div>
-              <p className="legend">🔥 hot technology across all jobs · ● in demand for this role</p>
+                            {!role.ai_generated && (
+                <p className="legend">🔥 hot technology across all jobs · ● in demand for this role</p>
+              )}
               {compare ? (
                 <p className="label">
                   Your resume mentions <strong>{compare.matched}</strong> of {compare.total} tools

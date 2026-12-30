@@ -37,3 +37,15 @@ class LearnedSkill(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     skill: Mapped[str] = mapped_column(String(100))
+
+
+
+class AiRoleProfile(Base):
+    """AI-generated role profiles (cached, so each role costs one API call ever)."""
+    __tablename__ = "ai_role_profiles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    role_key: Mapped[str] = mapped_column(String(120), unique=True, index=True)
+    role_name: Mapped[str] = mapped_column(String(120))
+    profile_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)

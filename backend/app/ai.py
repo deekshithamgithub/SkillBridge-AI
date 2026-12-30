@@ -70,7 +70,7 @@ def _template_roadmap(job_title, have, missing, weeks=4):
 def _gemini_roadmap(prompt: str) -> str:
     from google import genai
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-    resp = client.models.generate_content(model="gemini-2.0-flash", contents=prompt)
+    resp = client.models.generate_content(model=os.getenv("GEMINI_MODEL") or "gemini-3.5-flash", contents=prompt)
     return resp.text
 
 

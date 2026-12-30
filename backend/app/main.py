@@ -16,6 +16,7 @@ from app.matcher import rank_jobs, skills_to_learn_first
 from app.models import User
 from app.resume import analyze_resume
 from app import roles as role_db
+from app import ai_roles
 
 app = FastAPI(title="SkillBridge AI v3")
 Base.metadata.create_all(engine)  # creates the tables on first start
@@ -66,6 +67,9 @@ class AuthInput(BaseModel):
 
 class ToggleInput(BaseModel):
     skill: str
+
+class AiRoleInput(BaseModel):
+    role: str
 
 
 class RoadmapInput(BaseModel):
@@ -124,6 +128,7 @@ def delete_me(user: User = Depends(auth.require_user), db: Session = Depends(get
     store.delete_user(db, user.id)
     return {"deleted": True}
 # ---------- job roles from any field (O*NET) ----------
+# ---------- job roles from any field (O*NET) ----------
 def _role_index():
     try:
         return role_db.get_index()
@@ -131,25 +136,42 @@ def _role_index():
         raise HTTPException(status_code=503, detail=str(e))
 
 
+def _find_role(code: str, db: Session):
+    if code.startswith("ai:"):  # AI-generated profiles live in the database, not in the O*NET file
+        return ai_roles.get_cached(db, code)
+    return _role_index().get(code)
+
+
 @app.get("/roles/search")
 def roles_search(q: str = "", limit: int = 8):
     return {"results": _role_index().search(q, max(1, min(limit, 20)))}
+
 
 @app.post("/roles/recommend")
 def roles_recommend(body: TextInput, limit: int = 6):
     return {"results": _role_index().recommend(body.text, max(1, min(limit, 12)))}
 
+
+@app.post("/roles/ai-profile")
+def roles_ai_profile(body: AiRoleInput, db: Session = Depends(get_db)):
+    try:
+        profile, cached = ai_roles.generate_profile(db, body.role)
+    except ai_roles.AIError as e:
+        raise HTTPException(status_code=e.status_code, detail=str(e))
+    return {**profile, "cached": cached}
+
+
 @app.get("/roles/{code}")
-def role_detail(code: str):
-    role = _role_index().get(code)
+def role_detail(code: str, db: Session = Depends(get_db)):
+    role = _find_role(code, db)
     if role is None:
         raise HTTPException(status_code=404, detail="Role not found")
     return {**role, "job_titles": role.get("job_titles", [])[:12]}
 
 
 @app.post("/roles/{code}/compare")
-def role_compare(code: str, body: TextInput):
-    role = _role_index().get(code)
+def role_compare(code: str, body: TextInput, db: Session = Depends(get_db)):
+    role = _find_role(code, db)
     if role is None:
         raise HTTPException(status_code=404, detail="Role not found")
     return role_db.compare_software(role, body.text)
